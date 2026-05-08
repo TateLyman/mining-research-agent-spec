@@ -1,0 +1,10 @@
+{
+  "name": "mining-research-agent-spec",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "probe": "node scripts/probe-sources.mjs"
+  }
+}
+

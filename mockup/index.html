@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mining Research Agent Dashboard</title>
+    <style>
+      :root {
+        --ink: #17211d;
+        --muted: #61706a;
+        --line: #dce3df;
+        --surface: #ffffff;
+        --band: #f3f6f4;
+        --green: #176b4d;
+        --amber: #b56a18;
+        --red: #a63d35;
+        --gold: #d7aa45;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--band);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        letter-spacing: 0;
+      }
+
+      .shell {
+        display: grid;
+        grid-template-columns: 248px 1fr;
+        min-height: 100vh;
+      }
+
+      aside {
+        background: #111a17;
+        color: white;
+        padding: 24px 18px;
+      }
+
+      .brand {
+        font-size: 18px;
+        font-weight: 750;
+        margin-bottom: 28px;
+      }
+
+      .nav {
+        display: grid;
+        gap: 6px;
+      }
+
+      .nav button {
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #dfe7e3;
+        cursor: default;
+        font: inherit;
+        padding: 11px 12px;
+        text-align: left;
+      }
+
+      .nav button.active {
+        background: #24362f;
+        color: white;
+      }
+
+      main {
+        padding: 24px;
+      }
+
+      header {
+        align-items: center;
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+        line-height: 1.2;
+        margin: 0;
+      }
+
+      .status {
+        align-items: center;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        display: flex;
+        gap: 10px;
+        padding: 10px 12px;
+      }
+
+      .dot {
+        background: var(--green);
+        border-radius: 999px;
+        height: 10px;
+        width: 10px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 1.35fr 0.9fr;
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+      }
+
+      .panel h2 {
+        font-size: 15px;
+        margin: 0 0 14px;
+      }
+
+      .metrics {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-bottom: 16px;
+      }
+
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+      }
+
+      .metric span {
+        color: var(--muted);
+        display: block;
+        font-size: 12px;
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 22px;
+        margin-top: 5px;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+        padding: 11px 8px;
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .score {
+        border-radius: 999px;
+        color: white;
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        min-width: 42px;
+        padding: 3px 8px;
+        text-align: center;
+      }
+
+      .score.high {
+        background: var(--green);
+      }
+
+      .score.mid {
+        background: var(--amber);
+      }
+
+      .score.low {
+        background: var(--red);
+      }
+
+      .chart {
+        display: grid;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .bar {
+        align-items: center;
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 86px 1fr 54px;
+        font-size: 13px;
+      }
+
+      .track {
+        background: #e8eeeb;
+        border-radius: 999px;
+        height: 12px;
+        overflow: hidden;
+      }
+
+      .fill {
+        background: linear-gradient(90deg, var(--green), var(--gold));
+        height: 100%;
+      }
+
+      .fill.gold {
+        width: 81%;
+      }
+
+      .fill.copper {
+        width: 67%;
+      }
+
+      .fill.iron {
+        width: 48%;
+      }
+
+      .fill.lithium {
+        width: 36%;
+      }
+
+      .memo {
+        display: grid;
+        gap: 10px;
+      }
+
+      .memo-row {
+        border-left: 3px solid var(--green);
+        padding-left: 10px;
+      }
+
+      .memo-row strong {
+        display: block;
+        font-size: 13px;
+      }
+
+      .memo-row span {
+        color: var(--muted);
+        display: block;
+        font-size: 12px;
+        margin-top: 3px;
+      }
+
+      .ticket {
+        display: grid;
+        gap: 10px;
+      }
+
+      .ticket div {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .lock {
+        color: var(--red);
+        font-weight: 750;
+      }
+
+      @media (max-width: 920px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+
+        aside {
+          display: none;
+        }
+
+        .grid,
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+
+        header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        th,
+        td {
+          white-space: normal;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside>
+        <div class="brand">KLP Research Desk</div>
+        <div class="nav">
+          <button type="button" class="active">Overview</button>
+          <button type="button">Watchlist</button>
+          <button type="button">Commodities</button>
+          <button type="button">Weekly Memo</button>
+          <button type="button">Execution Desk</button>
+          <button type="button">Audit</button>
+        </div>
+      </aside>
+
+      <main>
+        <header>
+          <h1>Mining Sector Research Agent</h1>
+          <div class="status"><span class="dot"></span><strong>Fresh feeds</strong><span>5 min</span></div>
+        </header>
+
+        <section class="metrics">
+          <div class="metric"><span>Watchlist</span><strong>24</strong></div>
+          <div class="metric"><span>High conviction</span><strong>3</strong></div>
+          <div class="metric"><span>Blocked tickets</span><strong>2</strong></div>
+          <div class="metric"><span>Audit events</span><strong>186</strong></div>
+        </section>
+
+        <section class="grid">
+          <div class="panel">
+            <h2>Weekly Candidate Ranking</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Ticker</th>
+                  <th>Theme</th>
+                  <th>Trend</th>
+                  <th>Sentiment</th>
+                  <th>Risk</th>
+                  <th>Review</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>BHP.AX</td>
+                  <td>Iron ore, copper</td>
+                  <td><span class="score high">82</span></td>
+                  <td><span class="score mid">61</span></td>
+                  <td><span class="score mid">54</span></td>
+                  <td>Ready</td>
+                </tr>
+                <tr>
+                  <td>RIO.AX</td>
+                  <td>Iron ore</td>
+                  <td><span class="score mid">68</span></td>
+                  <td><span class="score mid">57</span></td>
+                  <td><span class="score high">75</span></td>
+                  <td>Source check</td>
+                </tr>
+                <tr>
+                  <td>PLS.AX</td>
+                  <td>Lithium</td>
+                  <td><span class="score low">42</span></td>
+                  <td><span class="score high">73</span></td>
+                  <td><span class="score low">38</span></td>
+                  <td>Blocked</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <h2>Commodity Trend Strip</h2>
+            <div class="chart">
+              <div class="bar"><span>Gold</span><div class="track"><div class="fill gold"></div></div><strong>+4.8%</strong></div>
+              <div class="bar"><span>Copper</span><div class="track"><div class="fill copper"></div></div><strong>+2.6%</strong></div>
+              <div class="bar"><span>Iron ore</span><div class="track"><div class="fill iron"></div></div><strong>-0.4%</strong></div>
+              <div class="bar"><span>Lithium</span><div class="track"><div class="fill lithium"></div></div><strong>-3.1%</strong></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Memo Queue</h2>
+            <div class="memo">
+              <div class="memo-row"><strong>BHP thesis draft</strong><span>Awaiting reviewer note on copper exposure sensitivity.</span></div>
+              <div class="memo-row"><strong>PLS risk flag</strong><span>Lithium proxy and volume divergence require source confirmation.</span></div>
+              <div class="memo-row"><strong>Sector summary</strong><span>Macro section ready after AUD/USD refresh.</span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Execution Desk</h2>
+            <div class="ticket">
+              <div><span>Live order submission</span><span class="lock">Disabled</span></div>
+              <div><span>Human approval</span><strong>Required</strong></div>
+              <div><span>Max risk per ticket</span><strong>0.50%</strong></div>
+              <div><span>Broker mode</span><strong>Paper</strong></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
